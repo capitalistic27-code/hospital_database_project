@@ -1,7 +1,8 @@
+DROP DATABASE IF EXISTS hospital;
 CREATE DATABASE     hospital;
 USE                 hospital;
 
-CREATE TABLE hospitals( -- Extra
+CREATE TABLE hospitals( 
 hospital_id       INT PRIMARY KEY,
 treats            VARCHAR (100) NOT NULL,
 hospital_name     VARCHAR (50) NOT NULL,
@@ -11,17 +12,17 @@ hospital_location VARCHAR (100) NOT NULL
 
 CREATE TABLE departments(
 department_id     INT PRIMARY KEY NOT NULL,
-hospital_id       INT NOT NULL, -- Extra
+hospital_id       INT NOT NULL, 
 dept_name         VARCHAR (100) NOT NULL,
 dept_location     VARCHAR(100),
 floor_number      INT NOT NULL,
-dept_timing       VARCHAR (100), -- Extra
-FOREIGN KEY (hospital_id) REFERENCES hospitals(hospital_id) -- Extra
+dept_timing       VARCHAR (100),
+FOREIGN KEY (hospital_id) REFERENCES hospitals(hospital_id)
 );
 
 CREATE TABLE doctors(
 doctor_id            INT PRIMARY KEY,
-hospital_id          INT, -- Extra
+hospital_id          INT, 
 department_id        INT,
 					 FOREIGN KEY (department_id) 
                      REFERENCES departments(department_id),
@@ -37,7 +38,7 @@ patient_name      VARCHAR(100) NOT NULL,
 gender            VARCHAR(20) CHECK (gender 
                   IN ("male","female","other")),
 dob               DATE NOT NULL, 
-city              VARCHAR (100), -- Extra
+city              VARCHAR (100),
 phone             INT UNIQUE                
 );
 
@@ -49,5 +50,5 @@ patient_id         INT,
 status_            VARCHAR(50) CHECK (status_ 
 				   IN("Scheduled", "Completed", "Cancelled")),
 FOREIGN KEY (doctor_id) REFERENCES doctors(doctor_id), 
-FOREIGN KEY (patient_id) REFERENCES patient(patient_id)                
+FOREIGN KEY (patient_id) REFERENCES patients(patient_id)                
 );
